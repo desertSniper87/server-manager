@@ -1,0 +1,283 @@
+.topology-viewer {
+  padding: 20px;
+  max-width: 100%;
+  height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+}
+
+.topology-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.topology-header h2 {
+  margin: 0;
+  color: #333;
+}
+
+.topology-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stack-filters {
+  display: flex;
+  gap: 8px;
+  background: #f8f9fa;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.filter-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: #666;
+}
+
+.filter-btn:hover {
+  background: #e9ecef;
+  color: #333;
+}
+
+.filter-btn.active {
+  background: #007bff;
+  color: white;
+}
+
+.filter-btn.prod.active {
+  background: #dc3545;
+}
+
+.filter-btn.staging.active {
+  background: #fd7e14;
+}
+
+.filter-btn.test.active {
+  background: #28a745;
+}
+
+.view-controls {
+  display: flex;
+  gap: 4px;
+  background: #f8f9fa;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.control-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  background: transparent;
+  color: #666;
+}
+
+.control-btn:hover:not(:disabled) {
+  background: #e9ecef;
+  color: #333;
+}
+
+.control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.topology-content {
+  flex: 1;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+  min-height: 400px;
+}
+
+.svg-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  background: #fafafa;
+}
+
+.svg-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.1s ease-out;
+}
+
+.svg-wrapper svg {
+  max-width: 100%;
+  max-height: 100%;
+  user-select: none;
+}
+
+/* Style D2 generated SVG elements */
+.svg-wrapper svg text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  cursor: pointer;
+}
+
+.svg-wrapper svg rect,
+.svg-wrapper svg circle,
+.svg-wrapper svg ellipse {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.svg-wrapper svg rect:hover,
+.svg-wrapper svg circle:hover,
+.svg-wrapper svg ellipse:hover {
+  opacity: 0.8;
+}
+
+.empty-diagram {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background: #fafafa;
+}
+
+.empty-content {
+  text-align: center;
+  color: #666;
+  max-width: 400px;
+  padding: 40px;
+}
+
+.empty-content h3 {
+  margin: 0 0 16px 0;
+  color: #333;
+}
+
+.empty-content p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.topology-legend {
+  margin-top: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+}
+
+.topology-legend h4 {
+  margin: 0 0 12px 0;
+  color: #333;
+  font-size: 16px;
+}
+
+.legend-items {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+.legend-color.prod {
+  background: #dc3545;
+}
+
+.legend-color.staging {
+  background: #fd7e14;
+}
+
+.legend-color.test {
+  background: #28a745;
+}
+
+.legend-help {
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.legend-help p {
+  margin: 0 0 8px 0;
+  font-weight: 500;
+  color: #333;
+}
+
+.legend-help ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #666;
+}
+
+.legend-help li {
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .topology-viewer {
+    padding: 10px;
+    height: calc(100vh - 80px);
+  }
+  
+  .topology-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .topology-controls {
+    justify-content: space-between;
+  }
+  
+  .stack-filters {
+    flex: 1;
+    justify-content: space-around;
+  }
+  
+  .filter-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  
+  .control-btn {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+  
+  .legend-items {
+    justify-content: center;
+  }
+  
+  .topology-legend {
+    margin-top: 10px;
+    padding: 12px;
+  }
+}
